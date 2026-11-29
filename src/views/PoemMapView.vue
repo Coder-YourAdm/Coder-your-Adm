@@ -183,17 +183,23 @@ function resetView() {
   view.value = { ...BASE }
 }
 
-// 拖拽平移
+// 拖拽平移：超过阈值才算拖拽，避免吞掉圆点的 click
 let dragging = false
 let dragStart = null
+const DRAG_THRESHOLD = 4 // px
 function onPointerDown(event) {
   if (event.button !== 0) return
-  dragging = true
   dragStart = { x: event.clientX, y: event.clientY, view: { ...view.value } }
-  event.currentTarget.setPointerCapture?.(event.pointerId)
+  dragging = false
 }
 function onPointerMove(event) {
-  if (!dragging || !dragStart) return
+  if (!dragStart) return
+  const moved = Math.hypot(event.clientX - dragStart.x, event.clientY - dragStart.y)
+  if (!dragging && moved < DRAG_THRESHOLD) return
+  if (!dragging) {
+    dragging = true
+    event.currentTarget.setPointerCapture?.(event.pointerId)
+  }
   const rect = event.currentTarget.getBoundingClientRect()
   const dx = ((event.clientX - dragStart.x) / rect.width) * dragStart.view.w
   const dy = ((event.clientY - dragStart.y) / rect.height) * dragStart.view.h
