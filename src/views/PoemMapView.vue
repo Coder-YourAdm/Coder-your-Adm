@@ -94,6 +94,7 @@ const view = ref({ ...BASE })
 const scale = computed(() => BASE.w / view.value.w)
 const zoomPct = computed(() => Math.round(scale.value * 100))
 const activePlace = ref(null)
+const hoverPlace = ref(null)
 
 function clampView(v) {
   // 最多放大 32 倍（viewBox 宽最小 20），缩小回全图
@@ -112,8 +113,8 @@ function clampView(v) {
 const layoutPoints = computed(() => {
   const s = scale.value                       // 1 = 全图, 越大越放大
   const unit = 1 / s                           // 1 屏幕px 对应的 SVG 单位
-  const baseRadius = 9 * unit                  // 标记半径（屏幕恒定 9px）
-  const minDist = baseRadius * 2.5             // 触发散开的最小间距
+  const baseRadius = 3.2 * unit                // 精致小圆点（屏幕恒定 3.2px）
+  const minDist = baseRadius * 3.2             // 触发散开的最小间距
   const placed = []
 
   //  poetry 多的点优先占住原位，其余点绕开
@@ -146,10 +147,9 @@ const layoutPoints = computed(() => {
       mx: p.x + dx,
       my: p.y + dy,
       radius: baseRadius,
-      coreRadius: Math.max(1.5, baseRadius * 0.42),
-      hasLeader: Math.hypot(dx, dy) > baseRadius * 0.5,
-      fontSize: Math.max(5, 9 * unit),
-      strokeWidth: Math.max(0.6, 2 * unit),
+      coreRadius: baseRadius * 0.34,
+      hasLeader: Math.hypot(dx, dy) > baseRadius * 0.8,
+      strokeWidth: Math.max(0.5, 1.2 * unit),
     })
   }
   return placed
@@ -276,7 +276,7 @@ function radiusFor(count) {
           </pattern>
           <!-- 国土轮廓作为色块裁剪区，保证朝代淡色只在境内渲染 -->
           <clipPath id="china-clip">
-            <path d="M34 189 48 169 68 159 84 141 103 131 122 117 151 97 178 91 207 94 231 78 258 83 283 91 312 77 346 84 374 68 409 64 438 77 461 91 490 100 518 95 548 108 578 126 606 139 594 159 574 169 571 191 551 200 536 216 516 223 501 237 512 254 501 277 485 296 474 320 460 338 437 349 421 366 394 373 379 354 360 349 341 360 320 354 301 340 283 333 266 340 248 328 235 310 216 306 199 314 177 305 158 295 139 286 119 279 102 264 86 256 73 240 60 223 44 207Z" />
+            <path d="M32.7 188.8 L45.0 177.0 L61.0 171.1 L75.1 165.2 L93.9 153.4 L117.5 124.0 L141.0 100.4 L159.9 76.9 L188.1 82.8 L207.0 100.4 L235.2 135.8 L249.4 149.9 L272.9 153.4 L296.5 153.4 L329.4 161.7 L357.7 153.4 L381.2 153.4 L395.4 141.7 L418.9 106.3 L437.7 88.7 L461.3 65.1 L470.7 41.6 L494.3 23.9 L513.1 26.2 L531.9 41.6 L550.8 65.1 L569.6 82.8 L588.5 88.7 L607.3 84.0 L612.0 86.3 L597.9 112.2 L579.0 124.0 L569.6 149.9 L555.5 159.3 L546.1 165.2 L531.9 173.5 L513.1 182.9 L499.0 185.2 L484.8 194.7 L480.1 200.6 L466.0 194.7 L451.9 204.1 L447.2 212.3 L461.3 208.8 L480.1 212.3 L494.3 213.5 L484.8 224.1 L475.4 230.0 L466.0 241.8 L475.4 253.6 L484.8 271.2 L487.7 288.9 L484.8 294.8 L475.4 300.7 L470.7 318.3 L475.4 330.1 L466.0 341.9 L456.6 353.7 L447.2 365.4 L433.0 377.2 L418.9 385.5 L409.5 392.5 L390.6 400.8 L381.2 406.7 L371.8 400.8 L362.4 397.2 L348.3 400.8 L338.8 394.9 L324.7 389.0 L310.6 385.5 L296.5 389.0 L282.3 400.8 L272.9 389.0 L263.5 371.3 L258.8 353.7 L258.8 330.1 L244.6 318.3 L225.8 312.4 L207.0 324.2 L188.1 324.2 L169.3 330.1 L141.0 318.3 L112.8 300.7 L89.2 277.1 L75.1 253.6 L61.0 235.9 L46.8 224.1 L37.4 212.3 Z" />
           </clipPath>
         </defs>
 
@@ -291,7 +291,7 @@ function radiusFor(count) {
         </g>
         <path
           class="china-outline"
-          d="M34 189 48 169 68 159 84 141 103 131 122 117 151 97 178 91 207 94 231 78 258 83 283 91 312 77 346 84 374 68 409 64 438 77 461 91 490 100 518 95 548 108 578 126 606 139 594 159 574 169 571 191 551 200 536 216 516 223 501 237 512 254 501 277 485 296 474 320 460 338 437 349 421 366 394 373 379 354 360 349 341 360 320 354 301 340 283 333 266 340 248 328 235 310 216 306 199 314 177 305 158 295 139 286 119 279 102 264 86 256 73 240 60 223 44 207Z"
+          d="M32.7 188.8 L45.0 177.0 L61.0 171.1 L75.1 165.2 L93.9 153.4 L117.5 124.0 L141.0 100.4 L159.9 76.9 L188.1 82.8 L207.0 100.4 L235.2 135.8 L249.4 149.9 L272.9 153.4 L296.5 153.4 L329.4 161.7 L357.7 153.4 L381.2 153.4 L395.4 141.7 L418.9 106.3 L437.7 88.7 L461.3 65.1 L470.7 41.6 L494.3 23.9 L513.1 26.2 L531.9 41.6 L550.8 65.1 L569.6 82.8 L588.5 88.7 L607.3 84.0 L612.0 86.3 L597.9 112.2 L579.0 124.0 L569.6 149.9 L555.5 159.3 L546.1 165.2 L531.9 173.5 L513.1 182.9 L499.0 185.2 L484.8 194.7 L480.1 200.6 L466.0 194.7 L451.9 204.1 L447.2 212.3 L461.3 208.8 L480.1 212.3 L494.3 213.5 L484.8 224.1 L475.4 230.0 L466.0 241.8 L475.4 253.6 L484.8 271.2 L487.7 288.9 L484.8 294.8 L475.4 300.7 L470.7 318.3 L475.4 330.1 L466.0 341.9 L456.6 353.7 L447.2 365.4 L433.0 377.2 L418.9 385.5 L409.5 392.5 L390.6 400.8 L381.2 406.7 L371.8 400.8 L362.4 397.2 L348.3 400.8 L338.8 394.9 L324.7 389.0 L310.6 385.5 L296.5 389.0 L282.3 400.8 L272.9 389.0 L263.5 371.3 L258.8 353.7 L258.8 330.1 L244.6 318.3 L225.8 312.4 L207.0 324.2 L188.1 324.2 L169.3 330.1 L141.0 318.3 L112.8 300.7 L89.2 277.1 L75.1 253.6 L61.0 235.9 L46.8 224.1 L37.4 212.3 Z"
           :stroke="palette.accent"
         />
         <path class="china-island" d="M470 365c9-7 16 1 13 13-2 10-9 20-14 17-6-4-5-21 1-30Z" :stroke="palette.accent" />
@@ -310,7 +310,7 @@ function radiusFor(count) {
           <rect x="24" y="376" width="150" height="66" rx="3" fill="#fffdf5" fill-opacity=".82" :stroke="palette.accent" stroke-opacity=".45" stroke-width=".8" />
           <text x="34" y="393" class="legend-title">诗韵舆图 · 图例</text>
           <circle cx="40" cy="407" r="5" fill="#fffdf5" :stroke="palette.accent" stroke-width="1.6" />
-          <text x="52" y="411" class="legend-text">诗词地点（数字为首数）</text>
+          <text x="52" y="411" class="legend-text">诗词地点（悬停看首数）</text>
           <line x1="34" y1="424" x2="66" y2="424" :stroke="palette.accent" stroke-width="1" stroke-dasharray="2 2" />
           <text x="72" y="427" class="legend-text">虚线指向真实位置</text>
         </g>
@@ -337,6 +337,10 @@ function radiusFor(count) {
           tabindex="0"
           :aria-label="`${group.ancientName}：${group.poems.length} 首诗，点击查看`"
           @click.stop="selectPlace(group)"
+          @pointerenter="hoverPlace = group"
+          @pointerleave="hoverPlace = null"
+          @focus="hoverPlace = group"
+          @blur="hoverPlace = null"
           @keydown.enter.prevent="selectPlace(group)"
           @keydown.space.prevent="selectPlace(group)"
         >
@@ -346,12 +350,24 @@ function radiusFor(count) {
             class="point-leader"
             :x1="group.x" :y1="group.y"
             :x2="group.mx" :y2="group.my"
-            :stroke-width="Math.max(0.5, 1 * (1 / scale))"
+            :stroke-width="Math.max(0.4, 0.7 * (1 / scale))"
           />
-          <circle class="point-anchor" :cx="group.x" :cy="group.y" :r="Math.max(1, 1.6 * (1 / scale))" />
-          <circle class="point-halo" :cx="group.mx" :cy="group.my" :r="group.radius" :stroke-width="group.strokeWidth" />
-          <circle class="point-core" :cx="group.mx" :cy="group.my" :r="group.coreRadius" />
-          <text class="point-count" :x="group.mx" :y="group.my + group.fontSize * 0.35" :font-size="group.fontSize">{{ group.poems.length }}</text>
+          <!-- 精美小圆点：柔光晕 + 实心点，无数字 -->
+          <circle class="point-glow" :cx="group.mx" :cy="group.my" :r="group.radius * 2.2" />
+          <circle class="point-dot" :cx="group.mx" :cy="group.my" :r="group.radius" />
+          <circle class="point-hit" :cx="group.mx" :cy="group.my" :r="Math.max(group.radius * 2.4, 9 / scale)" />
+        </g>
+
+        <!-- 悬停提示：浮在圆点上方，不遮挡标记；尺寸按缩放换算为恒定屏幕像素 -->
+        <g v-if="hoverPlace" class="map-hover-tip" pointer-events="none">
+          <g :transform="`translate(${hoverPlace.mx}, ${hoverPlace.my - 14 / scale}) scale(${1 / scale})`">
+            <rect x="-52" y="-30" width="104" height="27" rx="6"
+                  fill="#fffdf5" fill-opacity=".96" stroke="#8a9a83" stroke-width="1" />
+            <path d="M -4 -3 L 0 2 L 4 -3 Z" fill="#fffdf5" stroke="#8a9a83" stroke-width="1" />
+            <text x="0" y="-12" text-anchor="middle" class="tip-text">
+              {{ hoverPlace.ancientName }} · {{ hoverPlace.poems.length }} 首
+            </text>
+          </g>
         </g>
       </svg>
 
@@ -422,13 +438,13 @@ function radiusFor(count) {
 .scale-text { fill: #5c6b5b; font-size: 8px; }
 
 .poem-map-point { cursor: pointer; outline: none; }
-.point-leader { stroke: var(--accent, #65846c); stroke-opacity: .55; stroke-dasharray: 2 2; pointer-events: none; }
-.point-anchor { fill: var(--accent, #65846c); fill-opacity: .5; pointer-events: none; }
-.point-halo { fill: #fffefa; stroke: var(--accent, #65846c); transition: fill 150ms ease, stroke 150ms ease; }
-.point-core { fill: var(--accent, #65846c); pointer-events: none; }
-.point-count { fill: var(--accent, #65846c); font-weight: 700; text-anchor: middle; pointer-events: none; }
-.poem-map-point:hover .point-halo, .poem-map-point:focus .point-halo, .poem-map-point.active .point-halo { fill: #e7ae6a; stroke: #b9813f; }
-.poem-map-point:hover .point-count, .poem-map-point.active .point-count { fill: #7a4e17; }
+.point-leader { stroke: #7d9179; stroke-opacity: .5; stroke-dasharray: 2 2; pointer-events: none; }
+.point-glow { fill: #7d9a78; fill-opacity: .18; pointer-events: none; transition: fill-opacity 150ms ease; }
+.point-dot { fill: #5f7d60; stroke: #fffdf5; stroke-width: .7; pointer-events: none; transition: fill 150ms ease, r 150ms ease; }
+.point-hit { fill: transparent; }
+.poem-map-point:hover .point-glow, .poem-map-point:focus .point-glow, .poem-map-point.active .point-glow { fill-opacity: .38; fill: #b9834a; }
+.poem-map-point:hover .point-dot, .poem-map-point:focus .point-dot, .poem-map-point.active .point-dot { fill: #b9834a; }
+.map-hover-tip .tip-text { fill: #4a5c49; font-family: var(--poem-font, "Songti SC", serif); font-size: 11px; font-weight: 700; }
 
 .zoom-controls { position: absolute; top: 0.8rem; right: 0.8rem; display: flex; align-items: center; gap: 0.3rem; padding: 0.3rem; border: 1px solid var(--border, rgba(47,63,49,.14)); border-radius: 999px; background: rgba(255,254,250,.92); }
 .zoom-controls button { width: 1.9rem; height: 1.9rem; border: none; border-radius: 50%; color: var(--accent, #65846c); background: transparent; cursor: pointer; font-size: 1rem; }
