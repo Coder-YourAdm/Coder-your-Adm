@@ -296,8 +296,8 @@ function radiusFor(count) {
         />
         <path class="china-island" d="M488.6 356.0 L485.8 357.2 L483.9 359.6 L480.1 363.1 L477.3 367.8 L473.5 372.5 L472.6 377.2 L471.7 381.9 L473.5 386.6 L475.4 391.4 L478.2 394.9 L481.1 396.1 L483.9 394.9 L485.8 391.4 L486.7 386.6 L487.7 381.9 L488.6 377.2 L488.6 371.3 L487.7 366.6 L488.6 361.9Z" :stroke="palette.accent" />
         <path class="china-island" d="M382.2 417.3 L385.9 417.3 L385.0 419.6 L382.2 423.2 L379.3 425.5 L376.5 426.7 L373.7 425.5 L371.8 423.2 L369.9 419.6 L369.0 416.1 L370.9 413.7 L373.7 412.6 L376.5 413.7 L379.3 414.9Z" :stroke="palette.accent" />
-        <path class="map-river" d="M177 249 228 253 273 265 315 272 357 270 402 268 444 275 480 289" />
-        <path class="map-river" d="M202 227 244 230 281 226 315 215 354 218 388 204 427 199" />
+        <path class="map-river" d="M197.5 259.4 L244.6 271.2 L277.6 283.0 L315.3 294.8 L325.7 314.8 L343.5 305.4 L362.4 291.2 L376.5 291.2 L395.4 296.0 L417.0 293.6 L433.0 304.2 L451.9 290.1 L466.0 284.2 L480.1 284.2" />
+        <path class="map-river" d="M244.6 241.8 L291.7 235.9 L318.1 228.8 L338.8 212.3 L348.3 194.7 L376.5 177.0 L385.9 173.5 L381.2 194.7 L376.5 212.3 L390.6 224.1 L409.5 241.8 L423.6 235.9 L442.5 224.1 L456.6 212.3" />
         <text class="map-label river-label" x="408" y="286">长江</text>
         <text class="map-label river-label" x="356" y="209">黄河</text>
 
@@ -426,7 +426,7 @@ function radiusFor(count) {
 .poem-map:active { cursor: grabbing; }
 .china-outline { fill: transparent; stroke-width: 1.8; stroke-linejoin: round; }
 .china-island { fill: transparent; stroke-width: 1.1; }
-.map-river { fill: none; stroke: #8aa9ad; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
+.map-river { fill: none; stroke: #8aa9ad; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .75; pointer-events: none; }
 .map-label { fill: #5c6b5b; font-family: var(--poem-font, "Songti SC", serif); text-anchor: middle; pointer-events: none; }
 .river-label { fill: #5b7f86; font-size: 10px; }
 .map-ornament { fill: none; pointer-events: none; }
