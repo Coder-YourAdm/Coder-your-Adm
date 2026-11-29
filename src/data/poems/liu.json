@@ -349,13 +349,13 @@
     "dynasty": "唐",
     "form": "诗",
     "location": {
-      "ancientName": "钱塘湖（西湖）",
+      "ancientName": "临安（杭州）",
       "modernName": "浙江省杭州市",
-      "latitude": 30.25,
-      "longitude": 120.17,
+      "latitude": 30.27,
+      "longitude": 120.15,
       "precision": "approximate",
       "source": "诗词注释与现有创作背景资料",
-      "note": "标记为西湖附近约略坐标，诗中包含多个湖畔地点。"
+      "note": "同城/近郊地名已合并到主地点；坐标为地名附近约略位置。"
     },
     "content": [
       "孤山寺北贾亭西，",
@@ -456,13 +456,13 @@
     "dynasty": "唐",
     "form": "诗",
     "location": {
-      "ancientName": "大林寺",
+      "ancientName": "庐山",
       "modernName": "江西省九江市庐山",
       "latitude": 29.55,
-      "longitude": 115.96,
+      "longitude": 115.97,
       "precision": "approximate",
       "source": "诗词注释与现有创作背景资料",
-      "note": "标记为庐山大林寺附近约略坐标。"
+      "note": "同城/近郊地名已合并到主地点；坐标为地名附近约略位置。"
     },
     "content": [
       "人间四月芳菲尽，",
@@ -774,13 +774,13 @@
     "dynasty": "唐",
     "form": "诗",
     "location": {
-      "ancientName": "秦淮河（金陵）",
+      "ancientName": "金陵（南京）",
       "modernName": "江苏省南京市",
-      "latitude": 32.04,
-      "longitude": 118.79,
+      "latitude": 32.06,
+      "longitude": 118.8,
       "precision": "approximate",
       "source": "诗词正文与现有创作背景资料",
-      "note": "标记为秦淮河南京城区段的约略位置。"
+      "note": "同城/近郊地名已合并到主地点；坐标为地名附近约略位置。"
     },
     "content": [
       "烟笼寒水月笼沙，",
@@ -894,13 +894,13 @@
     ],
     "theme": "山水田园",
     "location": {
-      "ancientName": "江南（南京）",
-      "modernName": "江苏省南京市",
-      "latitude": 32.06,
-      "longitude": 118.8,
+      "ancientName": "江南",
+      "modernName": "江苏省南部（太湖流域）",
+      "latitude": 31.6,
+      "longitude": 119.45,
       "precision": "approximate",
       "source": "诗词文本与背景中的地名线索",
-      "note": "地点按诗词文本线索/作者活动地推断，为地名附近约略位置，非精确写作坐标。"
+      "note": "同城/近郊地名已合并到主地点；坐标为地名附近约略位置。"
     }
   },
   {
@@ -962,13 +962,13 @@
     ],
     "theme": "咏史怀古",
     "location": {
-      "ancientName": "乌衣巷",
+      "ancientName": "金陵（南京）",
       "modernName": "江苏省南京市",
-      "latitude": 32.02,
-      "longitude": 118.79,
+      "latitude": 32.06,
+      "longitude": 118.8,
       "precision": "approximate",
       "source": "诗词文本与背景中的地名线索",
-      "note": "地点按诗词文本线索/作者活动地推断，为地名附近约略位置，非精确写作坐标。"
+      "note": "同城/近郊地名已合并到主地点；坐标为地名附近约略位置。"
     }
   },
   {
@@ -996,13 +996,13 @@
     ],
     "theme": "咏史怀古",
     "location": {
-      "ancientName": "石头城",
+      "ancientName": "金陵（南京）",
       "modernName": "江苏省南京市",
-      "latitude": 32.03,
-      "longitude": 118.75,
+      "latitude": 32.06,
+      "longitude": 118.8,
       "precision": "approximate",
       "source": "诗词文本与背景中的地名线索",
-      "note": "地点按诗词文本线索/作者活动地推断，为地名附近约略位置，非精确写作坐标。"
+      "note": "同城/近郊地名已合并到主地点；坐标为地名附近约略位置。"
     }
   },
   {
@@ -1463,13 +1463,13 @@
     "dynasty": "唐",
     "form": "诗",
     "location": {
-      "ancientName": "鹳雀楼（蒲州）",
-      "modernName": "山西省运城市永济市",
-      "latitude": 35.02,
-      "longitude": 110.99,
+      "ancientName": "蒲州（永济）",
+      "modernName": "山西省运城市永济",
+      "latitude": 34.86,
+      "longitude": 110.43,
       "precision": "approximate",
       "source": "诗词注释与现有创作背景资料",
-      "note": "标记为今鹳雀楼景区附近的约略坐标。"
+      "note": "同城/近郊地名已合并到主地点；坐标为地名附近约略位置。"
     },
     "content": [
       "白日依山尽，",
@@ -1569,13 +1569,13 @@
     "dynasty": "唐",
     "form": "诗",
     "location": {
-      "ancientName": "枫桥、寒山寺",
+      "ancientName": "姑苏（苏州）",
       "modernName": "江苏省苏州市",
-      "latitude": 31.32,
+      "latitude": 31.3,
       "longitude": 120.58,
       "precision": "approximate",
       "source": "诗词正文与现有创作背景资料",
-      "note": "标记为枫桥与寒山寺附近约略坐标。"
+      "note": "同城/近郊地名已合并到主地点；坐标为地名附近约略位置。"
     },
     "content": [
       "月落乌啼霜满天，",
@@ -2954,13 +2954,13 @@
     ],
     "theme": "思乡羁旅",
     "location": {
-      "ancientName": "江南（南京）",
-      "modernName": "江苏省南京市",
-      "latitude": 32.06,
-      "longitude": 118.8,
+      "ancientName": "江南",
+      "modernName": "江苏省南部（太湖流域）",
+      "latitude": 31.6,
+      "longitude": 119.45,
       "precision": "approximate",
       "source": "诗词文本与背景中的地名线索",
-      "note": "地点按诗词文本线索/作者活动地推断，为地名附近约略位置，非精确写作坐标。"
+      "note": "同城/近郊地名已合并到主地点；坐标为地名附近约略位置。"
     }
   },
   {
@@ -3052,13 +3052,13 @@
     ],
     "theme": "山水田园",
     "location": {
-      "ancientName": "西湖",
+      "ancientName": "临安（杭州）",
       "modernName": "浙江省杭州市",
-      "latitude": 30.24,
+      "latitude": 30.27,
       "longitude": 120.15,
       "precision": "approximate",
       "source": "诗词文本与背景中的地名线索",
-      "note": "地点按诗词文本线索/作者活动地推断，为地名附近约略位置，非精确写作坐标。"
+      "note": "同城/近郊地名已合并到主地点；坐标为地名附近约略位置。"
     }
   },
   {
