@@ -942,13 +942,13 @@
     ],
     "theme": "忧国忧民",
     "location": {
-      "ancientName": "岳阳楼",
-      "modernName": "湖南省岳阳市",
-      "latitude": 29.38,
-      "longitude": 113.09,
+      "ancientName": "洞庭湖",
+      "modernName": "湖南省岳阳市洞庭湖",
+      "latitude": 29.3,
+      "longitude": 113.1,
       "precision": "approximate",
       "source": "诗词文本与背景中的地名线索",
-      "note": "地点按诗词文本线索/作者活动地推断，为地名附近约略位置，非精确写作坐标。"
+      "note": "同城/近郊地名已合并到主地点；坐标为地名附近约略位置。"
     }
   },
   {
@@ -2342,13 +2342,13 @@
     ],
     "theme": "山水田园",
     "location": {
-      "ancientName": "江南（南京）",
-      "modernName": "江苏省南京市",
-      "latitude": 32.06,
-      "longitude": 118.8,
+      "ancientName": "江南",
+      "modernName": "江苏省南部（太湖流域）",
+      "latitude": 31.6,
+      "longitude": 119.45,
       "precision": "approximate",
       "source": "诗词文本与背景中的地名线索",
-      "note": "地点按诗词文本线索/作者活动地推断，为地名附近约略位置，非精确写作坐标。"
+      "note": "同城/近郊地名已合并到主地点；坐标为地名附近约略位置。"
     }
   },
   {
@@ -2755,13 +2755,13 @@
     ],
     "theme": "咏史怀古",
     "location": {
-      "ancientName": "西湖",
+      "ancientName": "临安（杭州）",
       "modernName": "浙江省杭州市",
-      "latitude": 30.24,
+      "latitude": 30.27,
       "longitude": 120.15,
       "precision": "approximate",
       "source": "诗词文本与背景中的地名线索",
-      "note": "地点按诗词文本线索/作者活动地推断，为地名附近约略位置，非精确写作坐标。"
+      "note": "同城/近郊地名已合并到主地点；坐标为地名附近约略位置。"
     }
   },
   {
