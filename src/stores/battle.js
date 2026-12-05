@@ -213,7 +213,8 @@ export const useBattleStore = defineStore('battle', {
       if (!msg || typeof msg.type !== 'string') return
 
       if (msg.type === 'hello') {
-        if (this.phase === 'matching') {
+        // result 阶段收到 hello = 对方点了「再来一局」，直接开新局
+        if (this.phase === 'matching' || this.phase === 'result') {
           this.oppId = msg.id
           // id 较大者为房主（玩家A，先手）
           if (this.selfId > msg.id) {
