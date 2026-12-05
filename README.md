@@ -15,7 +15,68 @@
 
 ---
 
+## 🚀 环境要求与快速运行
+
+> 上手只需要三步：**装环境 → 装依赖 → 跑起来**。全程无需后端、无需数据库，开箱即用。
+
+### 环境要求
+
+| 项目 | 要求 | 说明 |
+|---|---|---|
+| **Node.js** | **≥ 18.0**（推荐 20 LTS / 22 LTS） | Vite 8 要求 Node 18+；低于 18 无法启动 |
+| **npm** | ≥ 9.0（随 Node 自带） | 也可用 pnpm / yarn，命令等价 |
+| **浏览器** | Chrome / Edge / Firefox 最新版 | 朗诵打分需 `MediaRecorder` + Web Speech API，**推荐 Chrome/Edge** |
+| **操作系统** | Windows / macOS / Linux 均可 | 无平台相关依赖 |
+| **可选** | Supabase 免费项目 | 仅「联网对战」需要；不配置时自动降级为同设备双开 |
+
+### 安装
+
+```bash
+# 1. 克隆仓库
+git clone https://github.com/Coder-YourAdm/Coder-your-Adm.git
+cd Coder-your-Adm
+
+# 2. 安装依赖（约 1–2 分钟）
+npm install
+```
+
+> 若网络较慢，可使用国内镜像：`npm install --registry=https://registry.npmmirror.com`
+
+### 运行
+
+```bash
+# 本地开发：启动后访问 http://localhost:5173
+npm run dev
+
+# 生产构建（答辩硬指标，必须成功）
+npm run build
+
+# 预览构建产物
+npm run preview
+```
+
+打开浏览器访问 **http://localhost:5173** 即可看到首页。
+
+> **朗诵打分功能**依赖麦克风与语音识别，浏览器要求**安全上下文**（`localhost` 或 HTTPS）。
+> 用 `localhost` 访问时可直接使用；若用局域网 IP 访问，需改用 HTTPS 才能录音。
+
+### 可选：启用联网对战 / AI 诗画
+
+复制 `.env.example` 为 `.env`，按需填写：
+
+```bash
+cp .env.example .env
+```
+
+- **联网对战**：填 `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`（详见 [`supabase/README.md`](supabase/README.md)）。不填则「联网对战」自动降级为「同设备双开」，功能仍可演示。
+- **AI 诗画**：默认留空即走线上代理、开箱可用；填 `mock` 可切本地演示模式（占位图，适合离线答辩）。
+
+> 不配置任何 `.env` 也能完整运行——联网对战与 AI 诗画均为可选增强项。
+
+---
+
 ## 目录
+
 
 > 按你想看的角度挑一条入口：先认识它，再看功能，然后看实现，最后看团队。
 
@@ -51,7 +112,7 @@
 | **分类** | 朝代 / 体裁 / 主题三维组合筛选，实时显示命中数量（如「唐 · 130 首」），并按朝代分组浏览 |
 | **搜索** | 标题、作者、名句全文检索，边输边筛 |
 | **诗词详情** | 原文正字 + 作者朝代标签 + 收藏；折叠面板承载 **译文 / 注释 / 创作背景 / 作品赏析 / 艺术赏析 / 意境解读**（空字段不渲染） |
-| **朗读** | 每首诗配 **3 条整篇朗读**：🌸优雅女声（晓晓）、🎙️雄浑男声（云健）、🦆咕咕嘎嘎（卡通萌音）。页面内一键切换、记住上次选择，内置播放器支持暂停/进度/音量 |
+| **朗读** | 每首诗配 **3 条整篇朗读**：🌸优雅女声（晓晓）、🎙️雄浑男声（云健）、🦆咕咕嘎嘎（**原版臭企鹅叫声开头** + 卡通萌音朗读）。页面内一键切换、记住上次选择，内置播放器支持暂停/进度/音量 |
 | **百科卡片** | 详情页可展开作者/词条百科卡片，补充背景知识 |
 | **我的足迹** | 进入详情页即自动记录，按时间倒序回看读过哪些诗 |
 
@@ -224,31 +285,17 @@ const mod = await import(/* @vite-ignore */ pkg)
 
 ## 快速开始
 
-```bash
-# 1. 安装依赖
-npm install
-
-# 2. 本地开发（默认 http://localhost:5173）
-npm run dev
-
-# 3. 生产构建（答辩硬指标，必须成功）
-npm run build
-
-# 4. 预览构建产物
-npm run preview
-```
-
-### 可选：启用联网对战
+> 完整的环境要求、安装与运行说明见文首 [🚀 环境要求与快速运行](#-环境要求与快速运行)。这里只留最精简的命令速查。
 
 ```bash
-cp .env.example .env
-# 填入 VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY
-npm install @supabase/supabase-js
+npm install      # 安装依赖
+npm run dev      # 本地开发 → http://localhost:5173
+npm run build    # 生产构建（答辩硬指标，必须成功）
+npm run preview  # 预览构建产物
 ```
 
-不配置也能玩：会自动降级为「同设备双开」（两个标签页实时对战）。
-
-> 朗诵打分需要 **localhost 或 HTTPS**（麦克风权限要求安全上下文），并建议使用 Chrome / Edge。
+> 朗诵打分需要 **localhost 或 HTTPS**（麦克风权限要求安全上下文），建议使用 Chrome / Edge。
+> 联网对战与 AI 诗画均为可选增强，不配置 `.env` 也能完整运行。
 
 ---
 
@@ -286,6 +333,7 @@ shiyun/
    ├─ gen_audio.py             # 朗读音频生成脚本
    ├─ gen_audio_all.py         # 全量音频生成脚本（原始男声）
    ├─ gen_audio_voices.py      # 三音色批量生成脚本（女声/男声/咕咕嘎嘎，可断点续跑）
+   ├─ gen_gugu_real.py         # 咕咕嘎嘎重做脚本（原版臭企鹅叫声 + 卡通朗读）
    └─ sprint*.md / *.json      # 各迭代规划、分工与任务清单
 ```
 
