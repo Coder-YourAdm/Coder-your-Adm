@@ -90,7 +90,7 @@ onUnmounted(() => battle.reset())
 
       <p class="turn-tip" :class="{ mine: battle.isMyTurn }">
         {{ battle.isMyTurn ? '轮到你了' : '对手回合' }}
-        <span class="timer" :style="{ color: timeColor }">⏱ {{ battle.timer }}s</span>
+        <span v-if="battle.isMyTurn" class="timer" :style="{ color: timeColor }">⏱ {{ battle.timer }}s</span>
       </p>
 
       <section class="board">
