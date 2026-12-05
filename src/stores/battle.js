@@ -38,10 +38,21 @@ function shuffle(arr) {
   return a
 }
 
-function createLocalTransport(selfId) {
+// BroadcastChannel 用结构化克隆，无法克隆 Vue 响应式 Proxy，
+// 直接 postMessage 会抛 DataCloneError（状态永远发不出去）。
+// 这里统一做一次纯数据拷贝。
+function toPlain(msg) {
+  try {
+    return JSON.parse(JSON.stringify(msg))
+  } catch (e) {
+    return msg
+  }
+}
+
+function createLocalTransport() {
   const bc = new BroadcastChannel('shiyun-battle')
   return {
-    send: (msg) => bc.postMessage(msg),
+    send: (msg) => bc.postMessage(toPlain(msg)),
     on: (cb) => { bc.onmessage = (e) => cb(e.data) },
     close: () => bc.close(),
   }
@@ -68,7 +79,10 @@ export const useBattleStore = defineStore('battle', {
     record: readRecord(),
     note: '',
     waitingOpponent: false,
+    hostId: '',        // 房主（玩家0）的 selfId，用于两人对齐身份
+    oppId: '',         // 对手 selfId
     _matchTimer: null,
+    _matchHintTimer: null,
     _botTimer: null,
   }),
 
@@ -82,8 +96,9 @@ export const useBattleStore = defineStore('battle', {
   actions: {
     reset() {
       this.clearTimer()
+      this.clearMatchTimer()
+      if (this._matchHintTimer) { clearTimeout(this._matchHintTimer); this._matchHintTimer = null }
       if (this._botTimer) { clearTimeout(this._botTimer); this._botTimer = null }
-      if (this._matchTimer) { clearTimeout(this._matchTimer); this._matchTimer = null }
       if (this.transport) { this.transport.close(); this.transport = null }
       if (this.channel) { try { this.channel.unsubscribe() } catch (e) {} this.channel = null }
       this.mode = ''
@@ -100,6 +115,13 @@ export const useBattleStore = defineStore('battle', {
       this.round = 0
       this.note = ''
       this.waitingOpponent = false
+      this.hostId = ''
+      this.oppId = ''
+    },
+
+    clearMatchTimer() {
+      if (this._matchTimer) { clearInterval(this._matchTimer); this._matchTimer = null }
+      if (this._matchHintTimer) { clearTimeout(this._matchHintTimer); this._matchHintTimer = null }
     },
 
     async start(mode) {
@@ -124,15 +146,42 @@ export const useBattleStore = defineStore('battle', {
     async startLocal() {
       this.phase = 'matching'
       this.waitingOpponent = true
-      this.status = '正在等待另一窗口加入…（请在新标签页打开本页并选择「同设备双开对战」）'
-      this.transport = createLocalTransport(this.selfId)
+      this.status = '正在等待另一窗口加入…（请在新标签页打开本页并选择「同设备双开」）'
+      this.transport = createLocalTransport()
       this.transport.on((msg) => this.onRemote(msg))
-      this.transport.send({ type: 'hello', id: this.selfId })
-      this._matchTimer = setTimeout(() => {
+      // hello 会被丢掉（对方窗口晚开时还没监听），所以周期性重发，
+      // 直到匹配成功或用户取消。
+      const announce = () => {
+        if (this.phase !== 'matching' || !this.transport) return
+        this.transport.send({ type: 'hello', id: this.selfId })
+      }
+      announce()
+      this._matchTimer = setInterval(announce, 1200)
+      this._matchHintTimer = setTimeout(() => {
         if (this.phase === 'matching') {
-          this.status = '仍未检测到对手窗口。请再开一个本页标签页并选择「同设备双开对战」。'
+          this.status = '仍未检测到对手窗口。请在另一个标签页打开本页，并选择「同设备双开」。'
         }
       }, 8000)
+    },
+
+    // 房主（玩家0）开局并广播
+    beginMatch() {
+      this.clearMatchTimer()
+      this.hostId = this.selfId
+      this.oppId = this.oppId || ''
+      this.selfPlayer = 0
+      this.waitingOpponent = false
+      this.char = randChar()
+      this.turn = 0
+      this.moves = []
+      this.usedLines = []
+      this.usedIds = []
+      this.round = 0
+      this.winner = null
+      this.phase = 'playing'
+      this.status = `你先手，说出含「${this.char}」的诗句`
+      this.broadcastState()
+      this.startTimer()
     },
 
     // —— online 模式：Supabase Realtime；未配置则降级 local ——
@@ -161,25 +210,31 @@ export const useBattleStore = defineStore('battle', {
 
     // —— 远程消息（local / online 共用）——
     onRemote(msg) {
+      if (!msg || typeof msg.type !== 'string') return
+
       if (msg.type === 'hello') {
-        if (this._matchTimer) { clearTimeout(this._matchTimer); this._matchTimer = null }
-        // id 较大者为房主（玩家A，先手）
-        const iAmHost = this.selfId > msg.id
-        this.selfPlayer = iAmHost ? 0 : 1
-        if (iAmHost) {
-          this.char = randChar()
-          this.turn = 0
-          this.phase = 'playing'
-          this.waitingOpponent = false
-          this.status = (this.selfPlayer === 0 ? '你先手' : '对手先手') + `，说出含「${this.char}」的诗句`
-          this.broadcastState()
-          this.startTimer()
-        } else {
-          // 客人回 hello，等待房主广播 state
-          this.transport && this.transport.send({ type: 'hello', id: this.selfId })
-          this.channel && this.channel.send({ type: 'broadcast', event: 'msg', payload: { type: 'hello', id: this.selfId } })
+        if (this.phase === 'matching') {
+          this.oppId = msg.id
+          // id 较大者为房主（玩家A，先手）
+          if (this.selfId > msg.id) {
+            this.beginMatch()
+          } else {
+            // 客人：记下房主身份，并回一条 hello 催房主开局
+            this.hostId = msg.id
+            this.selfPlayer = 1
+            if (this.transport) this.transport.send({ type: 'hello', id: this.selfId })
+            if (this.channel) this.channel.send({ type: 'broadcast', event: 'msg', payload: { type: 'hello', id: this.selfId } })
+          }
+          return
         }
-      } else if (msg.type === 'state') {
+        // 已经开局：只给当前对手补发状态，不重开一局，也不让第三个窗口插进来
+        if (this.phase === 'playing' && msg.id === this.oppId) {
+          this.broadcastState()
+        }
+        return
+      }
+
+      if (msg.type === 'state') {
         this.applyState(msg.state)
       } else if (msg.type === 'result') {
         this.applyResult(msg.winner)
@@ -188,6 +243,7 @@ export const useBattleStore = defineStore('battle', {
 
     broadcastState() {
       const state = {
+        hostId: this.hostId,
         char: this.char,
         turn: this.turn,
         moves: this.moves,
@@ -195,25 +251,33 @@ export const useBattleStore = defineStore('battle', {
         usedIds: this.usedIds,
         round: this.round,
         winner: this.winner,
-        status: this.status,
       }
       if (this.transport) this.transport.send({ type: 'state', state })
       if (this.channel) this.channel.send({ type: 'broadcast', event: 'msg', payload: { type: 'state', state } })
     },
 
     applyState(s) {
-      if (this.phase === 'matching') {
-        this.phase = 'playing'
-        this.waitingOpponent = false
-      }
+      if (!s) return
+      this.clearMatchTimer()
+      this.waitingOpponent = false
+      if (this.phase === 'matching') this.phase = 'playing'
+      if (s.hostId) this.hostId = s.hostId
+      if (this.hostId) this.selfPlayer = this.hostId === this.selfId ? 0 : 1
       this.char = s.char
       this.turn = s.turn
-      this.moves = s.moves
-      this.usedLines = s.usedLines
-      this.usedIds = s.usedIds
+      this.moves = s.moves || []
+      this.usedLines = s.usedLines || []
+      this.usedIds = s.usedIds || []
       this.round = s.round
       this.winner = s.winner
-      this.status = s.status
+      // 文案按本窗口身份重算，不能照搬对方的视角
+      if (this.winner != null) {
+        this.status = this.winner === this.selfPlayer
+          ? '🎉 你赢了！'
+          : (this.winner === 'draw' ? '平局' : '惜败，再接再厉～')
+      } else {
+        this.status = this.isMyTurn ? `轮到你了，说出含「${this.char}」的诗句` : '对手思考中…'
+      }
       if (this.winner == null && this.isMyTurn) this.startTimer()
       else this.clearTimer()
     },
@@ -322,13 +386,16 @@ export const useBattleStore = defineStore('battle', {
     },
 
     applyResult(winner) {
-      if (this.phase === 'playing') {
-        this.winner = winner
-        this.phase = 'result'
-        this.clearTimer()
-        const iWon = winner === this.selfPlayer
-        this.status = iWon ? '🎉 你赢了！' : (winner === 'draw' ? '平局' : '惜败，再接再厉～')
-      }
+      if (this.phase !== 'playing') return
+      this.winner = winner
+      this.phase = 'result'
+      this.clearTimer()
+      this.waitingOpponent = false
+      const iWon = winner === this.selfPlayer
+      this.status = iWon ? '🎉 你赢了！' : (winner === 'draw' ? '平局' : '惜败，再接再厉～')
+      if (iWon) this.record.wins += 1
+      else if (winner !== 'draw') this.record.losses += 1
+      this.persistRecord()
     },
 
     persistRecord() {
